@@ -8,20 +8,13 @@
     <meta name="description" content="Day1 Roleplay community rules and guidelines." />
     <link rel="canonical" href="https://day1rp.com/rules/" /><meta property="og:title" content="Day1 Roleplay Rules" /><meta property="og:description" content="The standards shared by the Day1 Roleplay community." /><meta property="og:image" content="https://day1rp.com/images/venture-rules.jpg" /><meta name="twitter:card" content="summary_large_image" /><link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preload" as="image" href="images/slides/jail1.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <title>Rules — Day1 Roleplay</title>
     <link rel="icon" type="image/png" href="logo.png" />
-    <link rel="stylesheet" href="styles.css?v=dashboard-20260904b" />
+    <link rel="stylesheet" href="styles.css?v=d1-v2-20261126f" />
   </head>
   <body>
-    <div class="dev-banner" id="dev-banner" role="alert">
-      <p>This site is currently in development. Things are subject to change.</p>
-      <button type="button" id="dev-banner-close" aria-label="Dismiss development notice">
-        <span class="icon" data-icon="x"></span>
-      </button>
-    </div>
     <div class="site-shell">
       <header class="navbar">
         <a class="skip-link" href="#content">Skip to content</a>
@@ -42,88 +35,31 @@
           </button>
         </div>
       </header>
-      <main>
-        <div id="content">
-          <section class="page-hero rules-hero rules-hero--compact">
-            <div class="page-hero-image" aria-hidden="true"></div>
-            <div class="page-hero-content section-shell">
-              <p class="eyebrow"><span></span> The standard we share</p>
-              <p>Protect the scene. Respect the player. Put roleplay before winning.</p>
-            </div>
-          </section>
-
-          <section class="rules-intro section-shell">
-            <div class="section-index">03 / COMMUNITY RULES</div>
-            <div class="rules-intro-main">
-              <div class="rules-notice"><span class="icon" data-icon="shieldCheck"></span><p id="rules-notice-copy">All rules are subject to change. Members are expected to keep themselves updated with the community guidelines.</p></div>
-              <div id="rules-introduction-copy"><p>Welcome to Day1 Roleplay. All players are expected to follow both the wording and intent of these rules.</p></div>
-            </div>
-          </section>
-
-          <section class="golden section-shell">
-            <span class="golden-mark">VR</span>
-            <div><p class="eyebrow"><span></span> Read this first</p><h2 id="golden-rule-title">The Golden Rule</h2></div>
-            <div id="golden-rule-copy">
-              <p>Stay in character while actively roleplaying. Do not break character to argue about rules, complain about another player, or discuss OOC information. If another player breaks a rule, stay in character, save a clip if possible, and report it afterward. Small accidental slipups happen, but intentionally or repeatedly breaking character may result in punishment.</p>
-              <p>OOC communication is only acceptable when directed by staff, dealing with a serious technical issue, or during a genuine emergency.</p>
-            </div>
-          </section>
-
-          <section class="rules-browser section-shell">
-            <div class="rules-page-meta"><span>Last updated <strong id="rules-last-updated">—</strong></span><span id="rules-change-note">Rules are reviewed regularly.</span><button type="button" onclick="window.print()">Print rules</button></div>
-            <nav class="rules-toc" id="rules-toc" aria-label="Rules table of contents"></nav>
-            <div class="rules-toolbar">
-              <div class="rule-tabs" role="group" aria-label="Filter rule categories">
-                <button class="active" data-category="all">All rules</button>
-                <button data-category="community">Community Guidelines</button>
-                <button data-category="roleplay">Roleplay Rules</button>
-                <button data-category="discord">Discord Rules</button>
-              </div>
-              <label class="rules-search">
-                <span class="icon" data-icon="search"></span>
-                <input id="rules-query" type="text" placeholder="Search rules..." aria-label="Search rules" />
-                <button type="button" id="rules-clear" aria-label="Clear search"><span class="icon" data-icon="x"></span></button>
-              </label>
-            </div>
-
-            <div class="rules-results-meta" id="rules-meta"></div>
+      <main id="content" class="rp">
+        <header class="rp-head section-shell">
+          <h1>Rules</h1>
+          <p>The short version: protect the scene, respect the player, and put the RP before winning. Everything's below on one page, use the list on the left to jump around.</p>
+          <label class="rp-search"><span class="icon" data-icon="search"></span><input id="rules-query" type="text" placeholder="Search the rules" aria-label="Search rules" /><button type="button" id="rules-clear" aria-label="Clear search"><span class="icon" data-icon="x"></span></button></label>
+        </header>
+        <div class="rp-body section-shell">
+          <aside class="rp-side"><nav class="rp-toc" id="rules-toc" aria-label="Rules contents"></nav></aside>
+          <div class="rp-main">
+            <section class="rp-golden"><h2 id="golden-rule-title">The Golden Rule</h2><div id="golden-rule-copy"></div></section>
+            <details class="rp-intro"><summary>Before you start</summary><div id="rules-introduction-copy"></div><p class="rp-note" id="rules-notice-copy"></p></details>
             <div id="rule-list"></div>
-            <div class="rules-empty" id="rules-empty" style="display:none;">
-              <span class="icon" data-icon="search"></span>
-              <h3>No matching rules</h3>
-              <p>Try a broader word or choose another category.</p>
-              <button class="text-link" id="rules-clear-filters">Clear filters</button>
-            </div>
-          </section>
+            <div class="rp-empty" id="rules-empty" style="display:none;"><h3>Nothing found</h3><p>Try a different word.</p><button class="text-link" id="rules-clear-filters">Clear search</button></div>
+            <p class="rp-updated">Last updated <strong id="rules-last-updated">—</strong> · <span id="rules-change-note">Rules are reviewed regularly.</span></p>
+          </div>
         </div>
       </main>
-      <footer class="footer">
-        <div class="footer-cta section-shell">
-          <div>
-            <p class="eyebrow"><span></span> Your story starts here</p>
-            <h2>READY FOR<br /><em>DAY ONE?</em></h2>
-          </div>
-          <a class="circle-link" href="https://discord.gg/2UN9VwUqZH" target="_blank" rel="noreferrer" aria-label="Join Day1 Roleplay on Discord">
-            <span class="icon" data-icon="arrowUpRight"></span>
-            <span>Join Discord</span>
-          </a>
-        </div>
-        <div class="footer-bottom section-shell">
-          <div class="brand brand--footer">
-            <img src="logo.png" alt="" />
-            <span><b>DAY1</b><small>ROLEPLAY</small></span>
-          </div>
-          <nav aria-label="Footer navigation">
-            <a href="./">Home</a>
-            <a href="join/">Team</a>
-            <a href="rules/">Rules</a>
-            <a href="gallery/">Photos</a>
-          </nav>
-          <p>© 2026 Day1 Roleplay<br /><span>Not affiliated with Rockstar Games.</span></p>
-        </div>
-      </footer>
+      <footer class="h-footer"><div class="section-shell h-footer__grid">
+      <div><img src="logo.png" alt="Day1" class="h-footer__logo" /><p>A community-run 18+ FiveM roleplay server. Not affiliated with Rockstar Games or Take-Two Interactive.</p></div>
+      <nav aria-label="Footer"><h4>Server</h4><a href="rules/">Rules</a><a href="gallery/">Gallery</a><a href="join/">Team</a></nav>
+      <nav aria-label="Community"><h4>Community</h4><a href="https://discord.gg/2UN9VwUqZH" target="_blank" rel="noreferrer">Discord </a></nav>
+      <p class="h-footer__copy">© 2026 Day1 Roleplay</p>
+    </div></footer>
     </div>
     <script src="portal-config.js?v=dashboard-20260904b"></script>
-    <script src="main.js?v=dashboard-20260904b"></script>
+    <script src="main.js?v=d1-v2-20261126g"></script>
   </body>
 </html>

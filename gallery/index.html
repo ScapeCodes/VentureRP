@@ -9,10 +9,10 @@
     <link rel="canonical" href="https://day1rp.com/gallery/" /><meta property="og:title" content="Day1 Roleplay Community Photos" /><meta property="og:description" content="Moments captured by the Day1 Roleplay community." /><meta property="og:image" content="https://day1rp.com/images/slides/ourpdbuilding.jpg" /><meta name="twitter:card" content="summary_large_image" /><link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <title>Community Photos — Day1 Roleplay</title>
     <link rel="icon" type="image/png" href="logo.png" />
-    <link rel="stylesheet" href="styles.css?v=dashboard-20260904b" />
+    <link rel="stylesheet" href="styles.css?v=d1-v2-20261126f" />
   </head>
   <body>
     <div class="site-shell">
@@ -40,14 +40,12 @@
           <section class="page-hero gallery-hero">
             <div class="page-hero-image" aria-hidden="true"></div>
             <div class="page-hero-content section-shell">
-              <p class="eyebrow"><span></span> Captured in the city</p>
-              <h1>COMMUNITY <em>PHOTOS</em></h1>
-              <p>Moments from the streets, the stations and everywhere in between.</p>
+              <h1>Gallery</h1>
+              <p>Shots people have grabbed around the city. Got a good one? Post it in Discord.</p>
             </div>
           </section>
 
           <section class="gallery section-shell">
-            <div class="section-index">04 / COMMUNITY PHOTOS</div>
             <div class="gallery-grid">
               <figure class="gallery-item" data-reveal><button type="button" data-full="images/slides/sky.png" aria-label="View Los Santos skyline"><img src="images/slides/sky.png" alt="Los Santos skyline" loading="lazy" /></button></figure>
               <figure class="gallery-item" data-reveal><button type="button" data-full="images/slides/will.png" aria-label="View Out on the streets"><img src="images/slides/will.png" alt="Out on the streets" loading="lazy" /></button></figure>
@@ -70,34 +68,15 @@
           <div class="gallery-lightbox" id="gallery-lightbox" hidden><button type="button" class="gallery-lightbox__close" aria-label="Close"><span class="icon" data-icon="x"></span></button><img alt="" /></div>
         </div>
       </main>
-      <footer class="footer">
-        <div class="footer-cta section-shell">
-          <div>
-            <p class="eyebrow"><span></span> Your story starts here</p>
-            <h2>READY FOR<br /><em>DAY ONE?</em></h2>
-          </div>
-          <a class="circle-link" href="https://discord.gg/2UN9VwUqZH" target="_blank" rel="noreferrer" aria-label="Join Day1 Roleplay on Discord">
-            <span class="icon" data-icon="arrowUpRight"></span>
-            <span>Join Discord</span>
-          </a>
-        </div>
-        <div class="footer-bottom section-shell">
-          <div class="brand brand--footer">
-            <img src="logo.png" alt="" />
-            <span><b>DAY1</b><small>ROLEPLAY</small></span>
-          </div>
-          <nav aria-label="Footer navigation">
-            <a href="./">Home</a>
-            <a href="join/">Team</a>
-            <a href="rules/">Rules</a>
-            <a href="gallery/">Photos</a>
-          </nav>
-          <p>© 2026 Day1 Roleplay<br /><span>Not affiliated with Rockstar Games.</span></p>
-        </div>
-      </footer>
+      <footer class="h-footer"><div class="section-shell h-footer__grid">
+      <div><img src="logo.png" alt="Day1" class="h-footer__logo" /><p>A community-run 18+ FiveM roleplay server. Not affiliated with Rockstar Games or Take-Two Interactive.</p></div>
+      <nav aria-label="Footer"><h4>Server</h4><a href="rules/">Rules</a><a href="gallery/">Gallery</a><a href="join/">Team</a></nav>
+      <nav aria-label="Community"><h4>Community</h4><a href="https://discord.gg/2UN9VwUqZH" target="_blank" rel="noreferrer">Discord </a></nav>
+      <p class="h-footer__copy">© 2026 Day1 Roleplay</p>
+    </div></footer>
     </div>
     <script src="portal-config.js?v=dashboard-20260904b"></script>
-    <script src="main.js?v=dashboard-20260904b"></script>
+    <script src="main.js?v=d1-v2-20261126g"></script>
   <script>(function(){var lb=document.getElementById("gallery-lightbox"),im=lb.querySelector("img");document.querySelectorAll(".gallery-item button").forEach(function(b){b.addEventListener("click",function(){im.src=b.dataset.full;im.alt=b.querySelector("img").alt;lb.hidden=false;});});function c(){lb.hidden=true;}lb.addEventListener("click",function(e){if(e.target!==im)c();});document.addEventListener("keydown",function(e){if(e.key==="Escape")c();});})();</script>
   </body>
 </html>

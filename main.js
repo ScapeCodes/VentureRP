@@ -64,6 +64,10 @@ const rules = {
 window.VENTURE_RULES = rules;
 
 const icons = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V4.5"/></svg>',
+  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   arrowDown: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`,
   arrowRight: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
   arrowUpRight: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 17 17"/><path d="M7 17 7 7 17 7"/></svg>`,
@@ -166,27 +170,7 @@ function renderRules() {
       if (sections.length === 0) return;
       resultCount += sections.length;
 
-      html += `<div class="rule-category">
-        <div class="category-heading"><span>${category.number}</span><h2>${escapeHtml(category.title)}</h2></div>
-        <div class="rule-list">
-          ${sections.map(section => `
-            <article class="rule-section ${section.updatedAt && Date.now() - new Date(section.updatedAt).getTime() < 2592000000 ? 'rule-section--recent' : ''}" data-id="${escapeHtml(section.id)}" id="rule-${escapeHtml(section.id.replace(/[^a-z0-9-]/gi, '-'))}">
-              <button type="button" class="rule-toggle" aria-expanded="false">
-                <span class="rule-id">${section.id}</span>
-                <h3>${escapeHtml(section.title)}</h3>
-                <span class="rule-count">${section.rules.length} ${section.rules.length === 1 ? 'rule' : 'rules'}</span>
-                <span class="rule-chevron">${icons.chevronDown}</span>
-              </button>
-              <div class="rule-body"><div>
-                <ol>
-                  ${section.rules.map(rule => `<li>${escapeHtml(rule)}</li>`).join('')}
-                </ol>
-                ${section.sourceIncomplete ? `<p class="source-note">${icons.alertTriangle} The source Google Doc currently ends at this point, mid-sentence. Update rules.json once the source rule is completed.</p>` : ''}
-              </div></div>
-            </article>
-          `).join('')}
-        </div>
-      </div>`;
+      html += `<section class="rp-cat" id="cat-${escapeHtml(category.id)}"><h2>${escapeHtml(category.title)}</h2>${sections.map(section => `<article class="rp-sec" id="rule-${escapeHtml(section.id.replace(/[^a-z0-9-]/gi, '-'))}"><h3><span>${escapeHtml(section.id)}</span>${escapeHtml(section.title)}</h3><ol>${section.rules.map(rule => `<li>${escapeHtml(rule)}</li>`).join('')}</ol></article>`).join('')}</section>`;
     });
 
     if (!html) {
@@ -217,7 +201,7 @@ function renderRules() {
     const toc = document.getElementById('rules-toc');
     if (updated) updated.textContent = activeRules.lastUpdated ? new Date(activeRules.lastUpdated).toLocaleDateString() : 'Not recorded';
     if (changeNote) changeNote.textContent = activeRules.changeNote || 'Rules are reviewed regularly.';
-    if (toc) toc.innerHTML = activeRules.categories.flatMap(category => category.sections.map(section => `<a href="#rule-${escapeHtml(section.id.replace(/[^a-z0-9-]/gi, '-'))}"><span>${escapeHtml(section.id)}</span>${escapeHtml(section.title)}</a>`)).join('');
+    if (toc) toc.innerHTML = activeRules.categories.map(category => `<div class="rp-toc__group"><a class="rp-toc__cat" href="#cat-${escapeHtml(category.id)}">${escapeHtml(category.title)}</a>${category.sections.map(section => `<a href="#rule-${escapeHtml(section.id.replace(/[^a-z0-9-]/gi, '-'))}"><span>${escapeHtml(section.id)}</span>${escapeHtml(section.title)}</a>`).join('')}</div>`).join('');
   }
 
   renderRuleCopy();
@@ -276,18 +260,12 @@ function init() {
 async function initPortalNav() {
   const nav = document.querySelector('.nav-links');
   if (!nav) return;
-  if (document.body.classList.contains('landing-refresh')) {
-    let session = null;
-    try { session = JSON.parse(localStorage.getItem('venture_session') || 'null'); } catch { localStorage.removeItem('venture_session'); }
-    const buttons = document.querySelectorAll('.nav-discord');
-    if (session) buttons.forEach(button => { button.href = 'profile/'; button.innerHTML = 'Open dashboard <span class="icon" data-icon="arrowRight"></span>'; });
-    if (!session) buttons.forEach(button => button.addEventListener('click', event => { event.preventDefault(); beginDiscordLogin('profile/?v=dashboard-20260904'); }));
-    initIcons();
-    return;
-  }
-  nav.innerHTML = `<a href="profile/?v=dashboard-20260904"><span>01</span>Player dashboard</a><div class="nav-menu nav-menu--departments"><button class="nav-menu-trigger" type="button" aria-expanded="false"><span>02</span>Departments <span class="icon" data-icon="chevronDown"></span></button><div class="nav-dropdown"><a href="departments/?department=lspd"><b>LSPD</b><small>Los Santos Police Department</small></a><a href="departments/?department=safr"><b>SAFR</b><small>San Andreas Fire & Rescue</small></a><a href="departments/?department=doj"><b>DOJ</b><small>Department of Justice</small></a></div></div><a href="gallery/"${location.pathname.includes("/gallery") ? " class=\"active\"" : ""}><span>03</span>Gallery</a>`;
-  const compactTrigger = nav.querySelector('.nav-menu-trigger');
-  compactTrigger?.addEventListener('click', event => { event.stopPropagation(); const menu = compactTrigger.closest('.nav-menu'); const open = !menu.classList.contains('nav-menu--open'); menu.classList.toggle('nav-menu--open', open); compactTrigger.setAttribute('aria-expanded', String(open)); });
+  const here = location.pathname;
+  const on = path => (here.includes('/' + path) ? ' class="active"' : '');
+  nav.classList.add('site-nav');
+  nav.innerHTML = `<a href="./"${['rules', 'gallery', 'join', 'forms', 'departments', 'form', 'tickets', 'mod', 'queue'].every(p => !here.includes('/' + p + '/')) ? ' class="active"' : ''}><span class="icon" data-icon="home"></span>Home</a><a href="rules/"${on('rules')}><span class="icon" data-icon="book"></span>Rules</a><div class="nav-menu"><button class="nav-menu-trigger" type="button" aria-expanded="false"><span class="icon" data-icon="shieldCheck"></span>Departments</button><div class="nav-dropdown"><a href="departments/?department=lspd"><b>LSPD</b><small>Los Santos Police Department</small></a><a href="departments/?department=safr"><b>SAFR</b><small>San Andreas Fire &amp; Rescue</small></a><a href="departments/?department=doj"><b>DOJ</b><small>Department of Justice</small></a></div></div><a href="gallery/"${on('gallery')}><span class="icon" data-icon="image"></span>Gallery</a><a href="join/"${on('join')}><span class="icon" data-icon="users"></span>Team</a><a class="nav-cta" href="https://discord.gg/2UN9VwUqZH" target="_blank" rel="noreferrer"><span class="icon" data-icon="messageCircle"></span>Discord</a>`;
+  const trigger = nav.querySelector('.nav-menu-trigger');
+  trigger.addEventListener('click', event => { event.stopPropagation(); const menu = trigger.closest('.nav-menu'); const open = !menu.classList.contains('nav-menu--open'); menu.classList.toggle('nav-menu--open', open); trigger.setAttribute('aria-expanded', String(open)); });
   document.addEventListener('click', () => { nav.querySelector('.nav-menu--open')?.classList.remove('nav-menu--open'); });
   initIcons();
   return;
@@ -371,7 +349,7 @@ async function initPortalNav() {
   initIcons();
 }
 
-function beginDiscordLogin(returnPath = 'profile/') {
+function beginDiscordLogin(returnPath = './') {
   const config = window.VENTURE_CONFIG || siteConfig;
   sessionStorage.setItem('venture_login_return', returnPath);
   if (config.apiBaseUrl) {
